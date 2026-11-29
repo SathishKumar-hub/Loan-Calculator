@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loan Calculator | JENSI ATOZ SOLUTIONS</title>
+    <meta
+      name="description"
+      content="Professional loan calculator by JENSI ATOZ SOLUTIONS PRIVATE LIMITED. Calculate loan EMI, flat or reducing interest, upfront commission, tax details, and monthly repayment schedules."
+    />
+    <link rel="icon" type="image/jpeg" href="logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-inner">
+        <div class="logo-block">
+          <div class="logo-icon">
+            <img
+              src="logo.jpg"
+              alt="JENSI ATOZ SOLUTIONS Logo"
+              class="company-logo"
+            />
+          </div>
+          <div class="logo-text">
+            <span class="company-name">JENSI ATOZ SOLUTIONS</span>
+            <span class="company-sub">PRIVATE LIMITED</span>
+          </div>
+        </div>
+        <div class="header-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"
+              fill="currentColor"
+              stroke="currentColor"
+              stroke-width="1"
+            />
+          </svg>
+          Trusted Financial Partner
+        </div>
+      </div>
+    </header>
+
+    <!-- PAGE 1: LOAN CALCULATOR -->
+    <div id="page-calculator" class="page active">
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <span class="hero-kicker">Corporate Lending &amp; Advisory</span>
+          <h1 class="page-title">Loan Calculator</h1>
+          <p class="page-subtitle">
+            Fast approvals. Transparent terms. Stress-free futures.
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- LEFT: INPUTS -->
+        <div class="card inputs-card">
+          <div class="card-header-row">
+            <div class="card-icon-wrap blue">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <rect
+                  x="2"
+                  y="3"
+                  width="20"
+                  height="14"
+                  rx="2"
+                  ry="2"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <line
+                  x1="8"
+                  y1="21"
+                  x2="16"
+                  y2="21"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <line
+                  x1="12"
+                  y1="17"
+                  x2="12"
+                  y2="21"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">Loan Inputs</h2>
+              <p class="card-subtitle">
+                Configure facility amount, rates &amp; options
+              </p>
+            </div>
+          </div>
+
+          <!-- Loan Amount -->
+          <div class="input-group">
+            <label class="input-label" for="loanAmount"
+              >Loan Amount</label
+            >
+            <div class="input-row">
+              <span class="currency-symbol">₹</span>
+              <input
+                type="text"
+                id="loanAmount"
+                class="number-input"
+                value="50,00,00,000"
+                inputmode="numeric"
+              />
+            </div>
+            <input
+              type="range"
+              id="loanSlider"
+              class="slider"
+              min="10000000"
+              max="200000000000"
+              step="10000000"
+              value="500000000"
+            />
+            <span class="input-hint" id="loanHint">
+              <strong class="hint-exact" id="loanExactCr">50 Crore</strong> ·
+              minimum 50 Crore, up to 20,000 Crore
+            </span>
+          </div>
+
+          <!-- Interest Percentage -->
+          <div class="input-group">
+            <label class="input-label" for="interestRate"
+              >Interest Percentage
+              <span class="label-note">(per year)</span></label
+            >
+            <div class="input-row">
+              <input
+                type="number"
+                id="interestRate"
+                class="number-input small"
+                value="9.6"
+                step="0.1"
+                min="0"
+                max="36"
+              />
+              <span class="unit-symbol">%</span>
+            </div>
+            <input
+              type="range"
+              id="interestSlider"
+              class="slider"
+              min="0"
+              max="36"
+              step="0.1"
+              value="9.6"
+            />
+            <span class="input-hint" id="interestHint">9.60% per year</span>
+          </div>
+
+          <!-- Interest Calculation Option (Flat Interest vs Reducing Balance) -->
+          <div class="input-group">
+            <span class="input-label">Interest Calculation Method</span>
+            <div
+              class="segmented-control"
+              role="group"
+              aria-label="Interest calculation method"
+            >
+              <button
+                type="button"
+                id="btnFlatInterest"
+                class="seg-btn active"
+                onclick="setInterestMethod('flat')"
+              >
+                Flat Interest
+              </button>
+              <button
+                type="button"
+                id="btnReducingInterest"
+                class="seg-btn"
+                onclick="setInterestMethod('reducing')"
+              >
+                Reducing Balance
+              </button>
+            </div>
+            <span class="input-hint" id="methodHint"
+              >Flat interest calculated on the full principal each month</span
+            >
+          </div>
+
+          <!-- Commission Percentage + Upfront Deduction Option -->
+          <div class="input-group">
+            <div class="label-split-row">
+              <label class="input-label" for="commissionRate"
+                >Commission Percentage</label
+              >
+              <label class="toggle-switch-wrap" for="upfrontCommissionToggle">
+                <input
+                  type="checkbox"
+                  id="upfrontCommissionToggle"
+                  checked
+                  onchange="toggleUpfrontCommission()"
+                />
+                <span class="toggle-slider"></span>
+                <span class="toggle-text">Upfront Deduction</span>
+              </label>
+            </div>
+            <div class="input-row" id="commissionInputRow">
+              <input
+                type="number"
+                id="commissionRate"
+                class="number-input small"
+                value="12.5"
+                step="0.5"
+                min="0"
+                max="30"
+              />
+              <span class="unit-symbol">%</span>
+            </div>
+            <input
+              type="range"
+              id="commissionSlider"
+              class="slider"
+              min="0"
+              max="30"
+              step="0.5"
+              value="12.5"
+            />
+            <span class="input-hint" id="commissionHint"
+              >12.50% deducted upfront from borrower receivable</span
+            >
+          </div>
+
+          <!-- Total Tenure -->
+          <div class="input-group">
+            <label class="input-label" for="tenure">Total Tenure</label>
+            <div class="input-row">
+              <input
+                type="number"
+                id="tenure"
+                class="number-input small"
+                value="3"
+                step="1"
+                min="1"
+                max="30"
+              />
+              <span class="unit-symbol">yr</span>
+            </div>
+            <input
+              type="range"
+              id="tenureSlider"
+              class="slider"
+              min="1"
+              max="30"
+              step="1"
+              value="3"
+            />
+            <span class="input-hint" id="tenureHint">3 Years (36 Months)</span>
+          </div>
+
+          <!-- Tax Details Button -->
+          <button class="tax-btn" id="taxDetailsBtn" onclick="showTaxPage()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <polyline
+                points="14 2 14 8 20 8"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <line
+                x1="16"
+                y1="13"
+                x2="8"
+                y2="13"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <line
+                x1="16"
+                y1="17"
+                x2="8"
+                y2="17"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            Tax Details
+          </button>
+        </div>
+
+        <!-- RIGHT: SUMMARY -->
+        <div class="card summary-card">
+          <div class="card-header-row">
+            <div class="card-icon-wrap teal">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M3 3v18h18"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M7 14l4-4 4 3 5-6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <div>
+              <h2 class="card-title">Loan Summary</h2>
+              <p class="card-subtitle">
+                Real-time disbursement &amp; interest overview
+              </p>
+            </div>
+          </div>
+
+          <div class="summary-metric primary-metric">
+            <div class="metric-label">Borrower Receivable Amount</div>
+            <div class="metric-value" id="receivableAmount">
+              ₹ 43,75,00,000
+            </div>
+            <div class="metric-note" id="receivableNote">
+              (Excluded 12.50% Commission: ₹ 6,25,00,000)
+            </div>
+          </div>
+
+          <div class="summary-metric teal-metric">
+            <div class="metric-label" id="yearlyInterestLabel">
+              Yearly Interest Amount
+            </div>
+            <div class="metric-value accent-teal" id="yearlyInterest">
+              ₹ 4,80,00,000 / yr
+            </div>
+            <div class="metric-note" id="yearlyNote">
+              (Based on 9.60% yearly interest · Flat)
+            </div>
+          </div>
+
+          <div class="summary-metric">
+            <div class="metric-label">Total Years to Settle the Loan</div>
+            <div class="metric-value" id="tenureDisplay">
+              3 Years (36 Months)
+            </div>
+            <div class="metric-note" id="methodSummaryNote">
+              Method: Flat Interest · Equal Monthly Principal
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- Full Breakdown Toggle -->
+          <button
+            class="breakdown-btn"
+            id="breakdownBtn"
+            onclick="toggleBreakdown()"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <polyline
+                points="22 12 18 12 15 21 9 3 6 12 2 12"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Show full breakdown
+          </button>
+
+          <!-- Breakdown Details -->
+          <div id="breakdownDetails" class="breakdown-panel hidden">
+            <div class="breakdown-item">
+              <span class="bd-label">Total Loan Amount</span>
+              <span class="bd-value" id="bd-loan">₹ 50,00,00,000</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label">Upfront Commission Deducted</span>
+              <span class="bd-value" id="bd-commission">₹ 6,25,00,000</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label">Monthly Principal</span>
+              <span class="bd-value" id="bd-principal"
+                >₹ 1,38,88,889 / mo</span
+              >
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label" id="bd-yearlyLabel"
+                >Yearly Interest</span
+              >
+              <span class="bd-value" id="bd-yearly">₹ 4,80,00,000 / yr</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label">Total Interest Over Term</span>
+              <span class="bd-value" id="bd-totalInterest"
+                >₹ 14,40,00,000</span
+              >
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label">Total Repayment</span>
+              <span class="bd-value bold" id="bd-totalRepayment"
+                >₹ 64,40,00,000</span
+              >
+            </div>
+            <div class="breakdown-item">
+              <span class="bd-label">Repayment Term</span>
+              <span class="bd-value" id="bd-term">3 Years (36 Months)</span>
+            </div>
+            <div class="breakdown-note" id="bd-note">
+              Commission is deducted upfront from the disbursed amount.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        © JENSI ATOZ SOLUTIONS PRIVATE LIMITED. Figures are estimates for
+        guidance only.
+      </div>
+    </div>
+
+    <!-- PAGE 2: TAX DETAILS -->
+    <div id="page-tax" class="page">
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <button class="back-btn" onclick="showCalculatorPage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <polyline
+                points="15 18 9 12 15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Back to Calculator
+          </button>
+          <h1 class="page-title">Tax Details</h1>
+          <p class="page-subtitle italic-style">
+            All applicable tax deductions will be handled by our company.
+          </p>
+        </div>
+      </div>
+
+      <div class="tax-layout">
+        <!-- LEFT: Loan Figures + Repayment Summary Teaser placed right at bottom of Loan Summary (left of Tax assumptions) -->
+        <div class="tax-left">
+          <div class="card loan-figures-card">
+            <div class="card-header-row">
+              <div class="card-icon-wrap teal">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <polyline
+                    points="14 2 14 8 20 8"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">Loan Summary</h2>
+                <p class="card-subtitle">Carried over from the calculator</p>
+              </div>
+            </div>
+
+            <div class="tax-figure-row">
+              <span class="tf-label">Total loan amount</span>
+              <span class="tf-value" id="tax-totalLoan">₹ 50,00,00,000</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label">Interest method</span>
+              <span class="tf-value" id="tax-method">Flat Interest</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label" id="tax-commLabel"
+                >Upfront Commission (12.50%)</span
+              >
+              <span class="tf-value" id="tax-commission">₹ 6,25,00,000</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label">Borrower receivable</span>
+              <span class="tf-value" id="tax-receivable">₹ 43,75,00,000</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label" id="tax-monthlyIntLabel"
+                >Monthly Interest</span
+              >
+              <span class="tf-value" id="tax-monthlyInt">₹ 40,00,000 / mo</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label">Total interest over the term</span>
+              <span class="tf-value" id="tax-totalInt">₹ 14,40,00,000</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label">Total repayment</span>
+              <span class="tf-value bold" id="tax-totalRepay"
+                >₹ 64,40,00,000</span
+              >
+            </div>
+            <div class="tax-figure-row last">
+              <span class="tf-label">Repayment term</span>
+              <span class="tf-value" id="tax-term">3 Years (36 Months)</span>
+            </div>
+            <div class="tax-figure-note" id="tax-commNote">
+              Commission is deducted upfront from the amount received.
+            </div>
+          </div>
+
+          <!-- REPAYMENT SUMMARY TEASER: Positioned directly below Loan Summary (left side of Tax assumptions) -->
+          <div class="card repayment-teaser-card compact-teaser">
+            <div class="teaser-header">
+              <span class="teaser-badge">Repayment &amp; Schedule Analysis</span>
+              <h3 class="teaser-title" id="p2-teaser-title">
+                ₹50 CRORE LOAN – REPAYMENT SUMMARY
+              </h3>
+              <p class="teaser-sub" id="p2-teaser-sub">
+                Access the complete repayment breakdown, interest period data, and monthly repayment schedule customized to your inputs.
+              </p>
+            </div>
+            <button
+              type="button"
+              class="view-details-btn"
+              id="viewRepaymentDetailsBtn"
+              onclick="showRepaymentPage()"
+            >
+              <span>View Details</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <polyline
+                  points="9 18 15 12 9 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: Tax Estimate & Tax Assumptions -->
+        <div class="tax-right">
+          <!-- Estimated Company Tax: One-shot direct calculation on overall loan amount -->
+          <div class="card tax-estimate-card">
+            <div class="card-header-row">
+              <div class="card-icon-wrap blue">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <polyline
+                    points="9 22 9 12 15 12 15 22"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <div>
+                <h2 class="card-title">Estimated company tax</h2>
+                <p class="card-subtitle" id="tax-profitSub">
+                  One-shot tax calculated directly on overall loan amount
+                </p>
+              </div>
+            </div>
+
+            <div class="tax-figure-row">
+              <span class="tf-label" id="tax-incomeTaxLabel"
+                >Income tax (22%)</span
+              >
+              <span class="tf-value" id="tax-incomeTax">₹ 11,00,00,000</span>
+            </div>
+            <div class="tax-figure-row">
+              <span class="tf-label" id="tax-surchargeLabel"
+                >Surcharge (10%)</span
+              >
+              <span class="tf-value" id="tax-surcharge">₹ 5,00,00,000</span>
+            </div>
+            <div class="tax-figure-row last">
+              <span class="tf-label" id="tax-cessLabel"
+                >Health &amp; Education Cess (4%)</span
+              >
+              <span class="tf-value" id="tax-cess">₹ 2,00,00,000</span>
+            </div>
+
+            <div class="total-tax-box">
+              <div class="total-tax-label">Total estimated tax</div>
+              <div class="total-tax-value" id="tax-totalTax">₹ 18,00,00,000</div>
+              <div class="total-tax-note" id="tax-taxNote">
+                Total 36% one-shot tax on loan amount of ₹ 50,00,00,000.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tax Assumptions -->
+          <div class="card assumptions-card">
+            <h2 class="card-title">Tax assumptions</h2>
+            <p class="card-subtitle assump-sub">
+              Calculates one-shot tax rates directly on the overall loan amount (e.g. 22% Income Tax + 10% Surcharge + 4% Cess = 36% Total). Adjust rates below if required.
+            </p>
+
+            <div class="assump-rates-row">
+              <div class="assump-rate-item">
+                <label class="assump-label" for="incomeTaxRate"
+                  >Income tax</label
+                >
+                <div class="assump-input-row">
+                  <input
+                    type="number"
+                    id="incomeTaxRate"
+                    class="assump-input rate"
+                    value="22"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    oninput="recalcTax()"
+                  />
+                  <span class="unit-symbol">%</span>
+                </div>
+              </div>
+              <div class="assump-rate-item">
+                <label class="assump-label" for="surchargeRate"
+                  >Surcharge</label
+                >
+                <div class="assump-input-row">
+                  <input
+                    type="number"
+                    id="surchargeRate"
+                    class="assump-input rate"
+                    value="10"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    oninput="recalcTax()"
+                  />
+                  <span class="unit-symbol">%</span>
+                </div>
+              </div>
+              <div class="assump-rate-item">
+                <label class="assump-label" for="cessRate">Cess</label>
+                <div class="assump-input-row">
+                  <input
+                    type="number"
+                    id="cessRate"
+                    class="assump-input rate"
+                    value="4"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    oninput="recalcTax()"
+                  />
+                  <span class="unit-symbol">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-footer">
+        © JENSI ATOZ SOLUTIONS PRIVATE LIMITED. Tax figures are estimates for
+        guidance only. Consult a qualified tax advisor.
+      </div>
+    </div>
+
+    <!-- PAGE 3: REPAYMENT SUMMARY & SCHEDULE -->
+    <div id="page-repayment" class="page">
+      <div class="page-hero">
+        <div class="page-hero-content">
+          <button class="back-btn" onclick="showTaxPage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <polyline
+                points="15 18 9 12 15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Back to Tax Details
+          </button>
+          <h1 class="page-title" id="repayPageHeroTitle">
+            Repayment Summary &amp; Schedule
+          </h1>
+          <p class="page-subtitle">
+            Complete repayment summary and monthly interest schedule based on your selected loan parameters.
+          </p>
+        </div>
+      </div>
+
+      <section class="schedule-section" id="repaymentScheduleSection">
+        <div class="card schedule-card">
+          <div class="schedule-top-bar">
+            <div class="schedule-title-block">
+              <span class="schedule-company-tag"
+                >JENSI ATOZ SOLUTIONS PRIVATE LIMITED</span
+              >
+              <h2 class="schedule-main-title" id="sched-reportTitle">
+                ₹50 CRORE LOAN – REPAYMENT SUMMARY
+              </h2>
+              <p class="schedule-sub" id="sched-reportSub">
+                Complete month-by-month repayment schedule for the selected 3
+                Years (36 Months) interest period
+              </p>
+            </div>
+            <div class="schedule-download-actions">
+              <button
+                type="button"
+                class="download-btn primary"
+                id="downloadPdfBtn"
+                onclick="downloadRepaymentPDF()"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <polyline
+                    points="7 10 12 15 17 10"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <line
+                    x1="12"
+                    y1="15"
+                    x2="12"
+                    y2="3"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                Download PDF Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Table (Reference PDF Style) -->
+          <div class="report-table-wrap summary-table-wrap">
+            <table class="report-table summary-report-table">
+              <thead>
+                <tr>
+                  <th>Description</th>
+                  <th class="num-col" id="sched-tenureColHeader">
+                    3 Years (36 Months)
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="sched-summaryBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Monthly Schedule Sub-Heading -->
+          <div class="schedule-sub-header">
+            <h3 class="schedule-table-title" id="sched-tableTitle">
+              3-YEAR MONTHLY REPAYMENT SCHEDULE (36 MONTHS)
+            </h3>
+            <span class="schedule-count-pill" id="sched-countPill">
+              36 Monthly Installments
+            </span>
+          </div>
+
+          <!-- Monthly Schedule Table -->
+          <div class="report-table-wrap monthly-table-wrap">
+            <table class="report-table monthly-report-table">
+              <thead>
+                <tr>
+                  <th class="month-col">Month</th>
+                  <th class="num-col">Opening Principal (INR)</th>
+                  <th class="num-col">Principal Paid (INR)</th>
+                  <th class="num-col">Interest (INR)</th>
+                  <th class="num-col">Total Monthly Payment (INR)</th>
+                  <th class="num-col">Closing Principal (INR)</th>
+                </tr>
+              </thead>
+              <tbody id="sched-monthlyBody"></tbody>
+              <tfoot id="sched-monthlyFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-footer">
+        © JENSI ATOZ SOLUTIONS PRIVATE LIMITED. Figures and repayment
+        schedules are estimates for guidance only.
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
